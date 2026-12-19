@@ -1,0 +1,7 @@
+flowchart LR
+    args["Arguments: exactly compare"] --> read["boundedio: read at most 4097 bytes"]
+    read --> decode["strictjson: one strict JSON document"]
+    decode --> schema["schema: closed definition check, both sides"]
+    schema --> core["compare: pure comparison"]
+    core --> render["render: one sorted JSON line"]
+    render --> out["stdout line and exit code"]

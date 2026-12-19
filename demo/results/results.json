@@ -1,0 +1,100 @@
+{
+  "command": "python -B -m format_validator compare",
+  "counts": {
+    "checks": {
+      "FAIL": 0,
+      "PASS": 5
+    },
+    "decisions": {
+      "COMPATIBLE": 1,
+      "INCOMPATIBLE": 3,
+      "INVALID": 1
+    }
+  },
+  "limitations": [
+    {
+      "id": "structural-model-only",
+      "text": "COMPATIBLE means exact agreement under this toy model. It says nothing about real readers, permissions or security."
+    },
+    {
+      "id": "invented-formats-only",
+      "text": "Format A, B and C are invented for this lab. The tool knows no real format."
+    },
+    {
+      "id": "order-rule-is-a-label",
+      "text": "forward and reverse are labels compared for equality. Nothing is reordered or decoded."
+    }
+  ],
+  "scenarios": [
+    {
+      "check": "PASS",
+      "codes": [],
+      "decision": "COMPATIBLE",
+      "exit": 0,
+      "left": "format-a",
+      "meanings": [
+        "The two definitions agree exactly under this model."
+      ],
+      "name": "A/A",
+      "right": "format-a"
+    },
+    {
+      "check": "PASS",
+      "codes": [
+        "LAYOUT_MISMATCH"
+      ],
+      "decision": "INCOMPATIBLE",
+      "exit": 1,
+      "left": "format-a",
+      "meanings": [
+        "At least one field name has a different start, width or presence."
+      ],
+      "name": "A/B",
+      "right": "format-b"
+    },
+    {
+      "check": "PASS",
+      "codes": [
+        "LENGTH_MISMATCH",
+        "LAYOUT_MISMATCH"
+      ],
+      "decision": "INCOMPATIBLE",
+      "exit": 1,
+      "left": "format-a",
+      "meanings": [
+        "The total number of positions differs.",
+        "At least one field name has a different start, width or presence."
+      ],
+      "name": "A/C",
+      "right": "format-c"
+    },
+    {
+      "check": "PASS",
+      "codes": [
+        "RULE_MISMATCH"
+      ],
+      "decision": "INCOMPATIBLE",
+      "exit": 1,
+      "left": "format-a",
+      "meanings": [
+        "The order rule differs, even where the layout is the same."
+      ],
+      "name": "rule only",
+      "right": "format-a with order reverse"
+    },
+    {
+      "check": "PASS",
+      "codes": [
+        "INVALID_DEFINITION"
+      ],
+      "decision": "INVALID",
+      "exit": 2,
+      "left": "format-a",
+      "meanings": [
+        "One side is outside the closed schema, so nothing was compared."
+      ],
+      "name": "invalid input",
+      "right": "format-a with a one-position gap"
+    }
+  ]
+}

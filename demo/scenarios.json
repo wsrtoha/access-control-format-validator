@@ -1,0 +1,37 @@
+[
+  {
+    "name": "A/A",
+    "left": "format-a",
+    "right": "format-a",
+    "expect_exit": 0,
+    "expect_stdout": "{\"codes\":[],\"status\":\"COMPATIBLE\"}\n"
+  },
+  {
+    "name": "A/B",
+    "left": "format-a",
+    "right": "format-b",
+    "expect_exit": 1,
+    "expect_stdout": "{\"codes\":[\"LAYOUT_MISMATCH\"],\"status\":\"INCOMPATIBLE\"}\n"
+  },
+  {
+    "name": "A/C",
+    "left": "format-a",
+    "right": "format-c",
+    "expect_exit": 1,
+    "expect_stdout": "{\"codes\":[\"LENGTH_MISMATCH\",\"LAYOUT_MISMATCH\"],\"status\":\"INCOMPATIBLE\"}\n"
+  },
+  {
+    "name": "rule only",
+    "left": "format-a",
+    "right": "format-a with order reverse",
+    "expect_exit": 1,
+    "expect_stdout": "{\"codes\":[\"RULE_MISMATCH\"],\"status\":\"INCOMPATIBLE\"}\n"
+  },
+  {
+    "name": "invalid input",
+    "left": "format-a",
+    "right": "format-a with a one-position gap",
+    "expect_exit": 2,
+    "expect_stdout": "{\"codes\":[\"INVALID_DEFINITION\"],\"status\":\"INVALID\"}\n"
+  }
+]

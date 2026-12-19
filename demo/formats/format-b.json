@@ -1,0 +1,16 @@
+{
+  "bits": 9,
+  "fields": [
+    {
+      "name": "A",
+      "start": 0,
+      "width": 4
+    },
+    {
+      "name": "B",
+      "start": 4,
+      "width": 5
+    }
+  ],
+  "order": "forward"
+}
